@@ -1,0 +1,2 @@
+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
+nvidia/nemotron-3.5-super-vl-120b-a12b
