@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "NIM Quick Ask",
+  "version": "1.1.0",
+  "description": "Responde en segundo plano preguntas seleccionadas en cualquier página usando NVIDIA NIM. Ctrl+Shift+1 resolver, Ctrl+Shift+2 ocultar/mostrar.",
+  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite", "contextMenus"],
+  "host_permissions": ["https://integrate.api.nvidia.com/*", "http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "NIM Quick Ask",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "ask-selection": {
+      "suggested_key": { "default": "Ctrl+Shift+1", "mac": "Command+Shift+1" },
+      "description": "Resolver la selección con NVIDIA NIM"
+    },
+    "toggle-indicator": {
+      "suggested_key": { "default": "Ctrl+Shift+2", "mac": "Command+Shift+2" },
+      "description": "Ocultar o mostrar el indicador"
+    }
+  }
+}
